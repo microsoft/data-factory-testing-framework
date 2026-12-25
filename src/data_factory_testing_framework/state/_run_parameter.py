@@ -11,6 +11,11 @@ class RunParameter:
             name: Name of the parameter.
             value: Value of the parameter.
         """
+        if value is not None and not isinstance(value, (str, int, float, bool, list, dict)):
+            raise TypeError(
+                f"RunParameter '{name}' has unsupported type '{type(value).__name__}'. "
+                "Supported types are str, int, float, bool, list and dict.",
+            )
         self.type = parameter_type
         self.name = name
         self.value = value
